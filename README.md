@@ -4,6 +4,8 @@
 
 ## Overview
 
+Atlas's architecture evolution and Phase 0 baseline are documented in the [Core evolution guide](docs/evolution/README.md), which links the canonical architecture, phased plan and Claude Code prompt in Atlas Hub. Preserve current functionality and keep Solo simple, standalone and fully usable offline; the new shared Rust components are a target, not an already completed migration.
+
 Mercantis Core Flutter is a complete Dart/Flutter port of the Mercantis Core Swift/SwiftUI application. It provides the same foundational infrastructure — document engine, metadata-driven schemas, offline-first sync, workflow engine, expression evaluator, and multi-level permissions — built for cross-platform deployment.
 
 ## Target Platforms

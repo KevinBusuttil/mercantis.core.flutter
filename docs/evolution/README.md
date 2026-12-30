@@ -1,0 +1,24 @@
+# Atlas evolution — Core responsibilities
+
+The canonical documents live in Atlas Hub:
+
+- [Architecture revision 0.2](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
+- [P0–P7 implementation plan](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md)
+- [Claude Code Phase 0 prompt](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/CLAUDE_CODE_PHASE_0.md)
+
+Maintain those documents in Hub; do not introduce independent copies here. The existing [Core architecture](../../ARCHITECTURE.md) describes the implementation baseline. The new shared Rust core and native bridge are targets to validate incrementally, not already implemented replacements.
+
+## Phase 0 in this repository
+
+Inventory DocTypes/metadata, custom fields and property setters, lifecycle commands, permissions, workflow/expression rules, local SQLite schemas and migrations, numbering, audit, sync, backup/restore and generated UI. Map these to current tests and Hub's actual usage. Capture version/persistence contracts and known limitations.
+
+Contribute evidence to Hub's `docs/evolution/phase-0/` catalogue with exact Core revisions. Put a small reusable test utility or fixture in Core only when it belongs to its runtime tests; link it from the canonical evidence. Existing test outcomes, static inspection and real-device observations must be distinguishable.
+
+## Requirements throughout the evolution
+
+- Preserve existing functioning metadata, customisation, UI and local-runtime features.
+- Keep Solo simple, standalone and fully usable offline. Installed rules, definitions and required assets remain local; no backend, container, cloud account or periodic online validation becomes necessary for bookkeeping.
+- Keep Flutter and existing simple journeys. Optional complexity follows the business workflow, not an edition upgrade.
+- Adopt embedded Rust components gradually after native packaging and offline parity checks. P0 does not implement that bridge or a schema conversion.
+- Preserve historical totals, IDs/numbers, attachments, customisations and recoverable backups. New algorithms must not silently rederive posted history.
+- Use targeted baseline checks. Do not change dependency pins, runtime code or CI configuration merely to execute P0.
