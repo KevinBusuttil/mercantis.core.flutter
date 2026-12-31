@@ -2,7 +2,7 @@
 
 The canonical documents live in Atlas Hub:
 
-- [Architecture revision 0.3](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
+- [Architecture revision 0.4](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
 - [P0–P7 implementation plan](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md)
 - [Claude Code Phase 0 prompt](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/CLAUDE_CODE_PHASE_0.md)
 
@@ -12,9 +12,11 @@ Maintain those documents in Hub; do not introduce independent copies here. The e
 
 Inventory DocTypes/metadata, custom fields and property setters, lifecycle commands, permissions, workflow/expression rules, local SQLite schemas and migrations, numbering, audit, sync, backup/restore and generated UI. Map these to current tests and Hub's actual usage. Capture version/persistence contracts and known limitations.
 
-Include the plan's ACC-01–ACC-08 cases: local physical/financial links, cost provenance, count cutoff/differences, write-downs, stock-to-GL reporting and historical import contracts. Record actual behaviour and gaps separately. Future accounting controls must execute locally with the same simple Solo journeys; P0 does not implement new postings, reports or an importer.
+Include the plan's ACC-01–ACC-09 cases: local physical/financial links, cost provenance, count cutoff/differences, write-downs, stock-to-GL reporting and historical import contracts. Record actual behaviour and gaps separately. Future accounting controls must execute locally with the same simple Solo journeys; P0 does not implement new postings, reports or an importer.
 
 Contribute evidence to Hub's `docs/evolution/phase-0/` catalogue with exact Core revisions. Put a small reusable test utility or fixture in Core only when it belongs to its runtime tests; link it from the canonical evidence. Existing test outcomes, static inspection and real-device observations must be distinguishable.
+
+Capture whether physical/financial cost bases and individual dated adjustments survive with UI detail hidden, local restart and offline backup/restore. Their internal retention is mandatory for applicable new paths; the ordinary cost view remains simple and detail is optional.
 
 ## Requirements throughout the evolution
 
