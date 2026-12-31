@@ -1,10 +1,19 @@
 # Mercantis Core — Flutter
 
+> **Architecture update — 31 December 2026:** Core and Hub source are integrated
+> into [Atlas Solo](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter)
+> and [Atlas Team](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter),
+> each a complete Flutter application with a distinct interface. The revised
+> [architecture and plan](docs/evolution/README.md) include Solo's firm requirement
+> for independent operation by owners without finance knowledge.
+> This repository is retained as a historical source/compatibility reference.
+> New product runtime/UI work belongs in the two integrated apps.
+
 > The offline-first, metadata-driven platform layer for building business applications. Flutter port targeting iOS/iPadOS, macOS, and Windows 11.
 
 ## Overview
 
-Atlas's architecture evolution and Phase 0 baseline are documented in the [Core evolution guide](docs/evolution/README.md), which links the canonical architecture, phased plan and Claude Code prompt in Atlas Hub. Preserve current functionality and keep Solo simple, standalone and fully usable offline; the new shared Rust components are a target, not an already completed migration.
+Atlas's architecture evolution and Phase 0 baseline are documented in the [Core evolution guide](docs/evolution/README.md), which links the canonical architecture, phased plan and Claude Code prompt in Atlas Solo and Team. Preserve current functionality and keep Solo simple, standalone and fully usable offline; the new shared Rust components are a target, not an already completed migration.
 
 Mercantis Core Flutter is a complete Dart/Flutter port of the Mercantis Core Swift/SwiftUI application. It provides the same foundational infrastructure — document engine, metadata-driven schemas, offline-first sync, workflow engine, expression evaluator, and multi-level permissions — built for cross-platform deployment.
 
